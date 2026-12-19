@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Book Boyfriend | R.J. Benson</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #282449, #100e18 80%);
+  color: #FAF5FC;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+header {
+  padding: 30px 20px;
+  letter-spacing: 4px;
+  font-size: 12px;
+  color: #C9C4DB;
+}
+
+main {
+  max-width: 750px;
+  margin: auto;
+  padding: 20px 24px;
+}
+
+h1 {
+  font-size: clamp(36px, 8vw, 64px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #15EAF9;
+  text-shadow: 3px 3px #8A17E8;
+}
+
+.subtitle {
+  color: #C9C4DB;
+  font-size: 19px;
+  font-style: italic;
+}
+
+.progress {
+  display: flex;
+  gap: 8px;
+  margin: 35px auto 12px;
+}
+
+.progress span {
+  flex: 1;
+  height: 6px;
+  background: #403951;
+  border-radius: 10px;
+}
+
+.progress .active {
+  background: #15EAF9;
+  box-shadow: 0 0 12px #15EAF9;
+}
+
+.step {
+  color: #C9C4DB;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.question {
+  margin: 30px 0;
+}
+
+.question h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.question p {
+  color: #C9C4DB;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.choice {
+  background: linear-gradient(145deg, #282449, #19152b);
+  border: 2px solid #8A17E8;
+  border-radius: 16px;
+  padding: 25px 12px;
+  color: #FAF5FC;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.2s;
+}
+
+.choice:hover,
+.choice.selected {
+  border-color: #15EAF9;
+  box-shadow: 0 0 20px #15EAF955;
+  transform: translateY(-3px);
+}
+
+.emoji {
+  display: block;
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.choice strong {
+  display: block;
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: #C9C4DB;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#selection {
+  color: #15EAF9;
+  min-height: 30px;
+  margin: 25px 0;
+}
+
+.back {
+  color: #15EAF9;
+  text-decoration: none;
+}
+
+footer {
+  padding: 35px 20px;
+  color: #C9C4DB;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+@media (max-width: 380px) {
+  .choices {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>R.J. BENSON'S READER PLAYGROUND</header>
+
+<main>
+
+  <h1>Build Your<br>Book Boyfriend</h1>
+
+  <p class="subtitle">
+    Your perfect supernatural disaster awaits.
+  </p>
+
+  <div class="progress">
+    <span class="active"></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <p class="step">STEP 1 OF 4</p>
+
+  <section class="question">
+    <h2>Choose Your Species</h2>
+    <p>What kind of trouble are you bringing home?</p>
+  </section>
+
+  <div class="choices">
+
+    <button class="choice" aria-pressed="false"
+      onclick="choose(this, 'Alligator Shifter')">
+      <span class="emoji">🐊</span>
+      <strong>Alligator Shifter</strong>
+      <span class="description">
+        Bayou boyfriends. Territorial tendencies.
+      </span>
+    </button>
+
+    <button class="choice" aria-pressed="false"
+      onclick="choose(this, 'Elemental Mage')">
+      <span class="emoji">⚡</span>
+      <strong>Elemental Mage</strong>
+      <span class="description">
+        Hot, powerful, and probably a walking disaster.
+      </span>
+    </button>
+
+    <button class="choice" aria-pressed="false"
+      onclick="choose(this, 'Angel')">
+      <span class="emoji">🪽</span>
+      <strong>Angel</strong>
+      <span class="description">
+        Heavenly looks. Questionable virtue.
+      </span>
+    </button>
+
+    <button class="choice" aria-pressed="false"
+      onclick="choose(this, 'Demon')">
+      <span class="emoji">😈</span>
+      <strong>Demon</strong>
+      <span class="description">
+        Red flags never looked so good.
+      </span>
+    </button>
+
+  </div>
+
+  <p id="selection" aria-live="polite"></p>
+
+  <a class="back" href="index.html">
+    ← Back to Reader Playground
+  </a>
+
+</main>
+
+<footer>
+  Created by R.J. Benson<br>
+  © 2026 Redwood House Publishing, LLC.<br>
+  All rights reserved.
+</footer>
+
+<script>
+let selectedSpecies = null;
+
+function choose(button, species) {
+  document.querySelectorAll('.choice').forEach(item => {
+    item.classList.remove('selected');
+    item.setAttribute('aria-pressed', 'false');
+  });
+
+  button.classList.add('selected');
+  button.setAttribute('aria-pressed', 'true');
+  selectedSpecies = species;
+
+  document.getElementById('selection').textContent =
+    'Your choice: ' + species;
+}
+</script>
+
+</body>
+</html>
