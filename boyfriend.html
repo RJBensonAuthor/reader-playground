@@ -1,253 +1,179 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build Your Book Boyfriend | R.J. Benson</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12101d">
+<title>Find My Book Boyfriend | R.J. Benson</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: radial-gradient(ellipse at top, #282449, #100e18 80%);
-  color: #FAF5FC;
-  font-family: Arial, sans-serif;
-  text-align: center;
-}
-
-header {
-  padding: 30px 20px;
-  letter-spacing: 4px;
-  font-size: 12px;
-  color: #C9C4DB;
-}
-
-main {
-  max-width: 750px;
-  margin: auto;
-  padding: 20px 24px;
-}
-
-h1 {
-  font-size: clamp(36px, 8vw, 64px);
-  line-height: 1.05;
-  text-transform: uppercase;
-  color: #15EAF9;
-  text-shadow: 3px 3px #8A17E8;
-}
-
-.subtitle {
-  color: #C9C4DB;
-  font-size: 19px;
-  font-style: italic;
-}
-
-.progress {
-  display: flex;
-  gap: 8px;
-  margin: 35px auto 12px;
-}
-
-.progress span {
-  flex: 1;
-  height: 6px;
-  background: #403951;
-  border-radius: 10px;
-}
-
-.progress .active {
-  background: #15EAF9;
-  box-shadow: 0 0 12px #15EAF9;
-}
-
-.step {
-  color: #C9C4DB;
-  font-size: 12px;
-  letter-spacing: 3px;
-}
-
-.question {
-  margin: 30px 0;
-}
-
-.question h2 {
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-
-.question p {
-  color: #C9C4DB;
-}
-
-.choices {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-}
-
-.choice {
-  background: linear-gradient(145deg, #282449, #19152b);
-  border: 2px solid #8A17E8;
-  border-radius: 16px;
-  padding: 25px 12px;
-  color: #FAF5FC;
-  cursor: pointer;
-  font-family: inherit;
-  transition: 0.2s;
-}
-
-.choice:hover,
-.choice.selected {
-  border-color: #15EAF9;
-  box-shadow: 0 0 20px #15EAF955;
-  transform: translateY(-3px);
-}
-
-.emoji {
-  display: block;
-  font-size: 40px;
-  margin-bottom: 12px;
-}
-
-.choice strong {
-  display: block;
-  font-size: 19px;
-  margin-bottom: 10px;
-}
-
-.description {
-  color: #C9C4DB;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-#selection {
-  color: #15EAF9;
-  min-height: 30px;
-  margin: 25px 0;
-}
-
-.back {
-  color: #15EAF9;
-  text-decoration: none;
-}
-
-footer {
-  padding: 35px 20px;
-  color: #C9C4DB;
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-@media (max-width: 380px) {
-  .choices {
-    grid-template-columns: 1fr;
-  }
-}
+:root{color-scheme:dark;--ink:#11101b;--panel:#191628;--text:#faf5fc;--muted:#c9c4db;--cyan:#15eaf9;--purple:#8a17e8;--line:#514468}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--ink)}
+body{margin:0;color:var(--text);font:17px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#282449 0%,transparent 47%),radial-gradient(ellipse at 90% 28%,#29204d 0%,transparent 42%),#11101b}
+main{max-width:780px;margin:0 auto;padding:28px 20px 40px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:28px;font-size:12px;letter-spacing:.09em;font-weight:800;text-transform:uppercase}
+.top a{color:var(--cyan);text-decoration:none;letter-spacing:normal;text-transform:none;font-size:14px}
+.brand{color:var(--muted)}
+.header{text-align:center;margin:10px 0 28px}
+.header p{font-size:13px;font-weight:800;letter-spacing:.25em;color:var(--cyan);margin:0 0 9px}
+h1{font-size:clamp(35px,7.2vw,61px);letter-spacing:-.045em;line-height:1.03;margin:0;color:#fcf6ff;text-shadow:0 0 22px #8a17e866}
+h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 20px #15eaf966}
+.panel{background:linear-gradient(145deg,#211c33,#191626 70%);border:1px solid #68538a;border-radius:24px;padding:clamp(20px,4vw,36px);box-shadow:0 0 35px #8a17e81a,0 20px 50px #09080e66}
+h2{font-size:clamp(23px,4vw,33px);line-height:1.2;margin:18px 0 22px;letter-spacing:-.02em}
+h2:focus{outline:none}
+p{color:var(--muted);margin:0 0 18px}
+.eyebrow{color:var(--cyan);font-size:13px;letter-spacing:.12em;font-weight:800;text-transform:uppercase}
+.intro{text-align:center}.intro h2{margin:12px 0}
+.intro>p:not(.note){max-width:520px;margin-inline:auto}
+.series-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-block:24px}
+.series-list span,.series-pill{border:1px solid #6b567e;border-radius:999px;color:#e3d8f6;font-size:12px;padding:6px 11px}
+button,.button{font:inherit;color:var(--text);background:#282449;border:1px solid #64557e;border-radius:11px;padding:13px 17px;cursor:pointer;text-align:left;text-decoration:none;transition:border-color .15s,background .15s,box-shadow .15s;min-height:48px}
+button:hover,.button:hover{border-color:var(--cyan);box-shadow:0 0 12px #15eaf91c}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+button[aria-pressed=true]{background:#153c4a;border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 15px #15eaf929}
+button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.primary{background:var(--cyan);border-color:var(--cyan);color:#0d202a;font-weight:800;text-align:center;box-shadow:0 0 20px #15eaf92e}
+.primary:not(:disabled):hover{background:#95f6ff}
+.secondary{text-align:center;background:#242039}
+.start{min-width:min(100%,270px);margin:8px 0 20px}
+.note{font-size:13px;color:#b9b1ce;margin:12px 0 0}
+.status{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700}
+progress{display:block;width:100%;height:8px;border:0;border-radius:99px;overflow:hidden;margin:10px 0 24px;accent-color:var(--cyan);background:#3b304e}
+progress::-webkit-progress-bar{background:#3b304e}progress::-webkit-progress-value{background:linear-gradient(90deg,#8a17e8,#15eaf9)}progress::-moz-progress-bar{background:linear-gradient(90deg,#8a17e8,#15eaf9)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.options button{height:100%}
+.options .surprise{border-style:dashed;color:#e5c8ff}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.nav .primary{min-width:125px}
+.result{text-align:center}
+.result-name{font-size:clamp(42px,9vw,68px);line-height:1.04;margin:10px 0;color:var(--cyan);text-shadow:0 0 24px #15eaf94d;overflow-wrap:anywhere}
+.result-title{font-size:clamp(20px,4vw,29px);color:#f0c8ff;font-weight:700;line-height:1.25;margin-bottom:19px}
+.series-pill{display:inline-block}
+.blurb{text-align:left;max-width:570px;font-size:18px;color:var(--text);line-height:1.7;margin:10px auto 27px;padding:20px 0;border-block:1px solid var(--line)}
+.result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.share-fallback{width:100%;min-height:100px;background:#191626;color:var(--text);border:1px solid var(--line);padding:12px;font:inherit;margin-top:10px}
+footer{text-align:center;margin-top:25px;color:var(--muted);font-size:12px}
+@media(max-width:560px){main{padding:20px 14px 30px}.header{margin-bottom:22px}.panel{border-radius:18px}.options{grid-template-columns:1fr}.top{margin-bottom:22px}.result-actions>*{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-
 <body>
-
-<header>R.J. BENSON'S READER PLAYGROUND</header>
-
 <main>
-
-  <h1>Build Your<br>Book Boyfriend</h1>
-
-  <p class="subtitle">
-    Your perfect supernatural disaster awaits.
-  </p>
-
-  <div class="progress">
-    <span class="active"></span>
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-
-  <p class="step">STEP 1 OF 4</p>
-
-  <section class="question">
-    <h2>Choose Your Species</h2>
-    <p>What kind of trouble are you bringing home?</p>
-  </section>
-
-  <div class="choices">
-
-    <button class="choice" aria-pressed="false"
-      onclick="choose(this, 'Alligator Shifter')">
-      <span class="emoji">🐊</span>
-      <strong>Alligator Shifter</strong>
-      <span class="description">
-        Bayou boyfriends. Territorial tendencies.
-      </span>
-    </button>
-
-    <button class="choice" aria-pressed="false"
-      onclick="choose(this, 'Elemental Mage')">
-      <span class="emoji">⚡</span>
-      <strong>Elemental Mage</strong>
-      <span class="description">
-        Hot, powerful, and probably a walking disaster.
-      </span>
-    </button>
-
-    <button class="choice" aria-pressed="false"
-      onclick="choose(this, 'Angel')">
-      <span class="emoji">🪽</span>
-      <strong>Angel</strong>
-      <span class="description">
-        Heavenly looks. Questionable virtue.
-      </span>
-    </button>
-
-    <button class="choice" aria-pressed="false"
-      onclick="choose(this, 'Demon')">
-      <span class="emoji">😈</span>
-      <strong>Demon</strong>
-      <span class="description">
-        Red flags never looked so good.
-      </span>
-    </button>
-
-  </div>
-
-  <p id="selection" aria-live="polite"></p>
-
-  <a class="back" href="index.html">
-    ← Back to Reader Playground
-  </a>
-
+<div class="top"><a href="./index.html">← Reader’s Playground</a><span class="brand">R.J. Benson</span></div>
+<header class="header"><p>Reader’s Playground</p><h1>Find My <em>Book Boyfriend</em></h1></header>
+<div id="app"></div>
+<footer>© 2026 Redwood House Publishing, LLC · R.J. Benson</footer>
 </main>
-
-<footer>
-  Created by R.J. Benson<br>
-  © 2026 Redwood House Publishing, LLC.<br>
-  All rights reserved.
-</footer>
-
+<noscript><p>This game requires JavaScript. Please enable it and reload.</p></noscript>
 <script>
-let selectedSpecies = null;
-
-function choose(button, species) {
-  document.querySelectorAll('.choice').forEach(item => {
-    item.classList.remove('selected');
-    item.setAttribute('aria-pressed', 'false');
-  });
-
-  button.classList.add('selected');
-  button.setAttribute('aria-pressed', 'true');
-  selectedSpecies = species;
-
-  document.getElementById('selection').textContent =
-    'Your choice: ' + species;
+const roster=[{"series":"BB","name":"Remy","title":"The Swamp Daddy","blurb":"You like your men big, protective, and with a Southern drawl that makes your knees weak. Remy's the kind of man who'll wrap you up in those big arms and make you forget all your troubles. The alligator thing? Just an added bonus.","id":"bb-remy","species":"Shifter","personality":"Protective","trope":"Fated mates","devotion":"Fierce loyalty","attraction":"Cajun accent","date":"Moonlit bayou ride","flag":0,"fantasy":"Defy the world for me"},{"series":"BB","name":"Alex","title":"The Boy Next Door","blurb":"Who needs a bad boy when you could have an absolute sweetheart? Alex is the perfect guy to snuggle up with on the couch, steal little kisses from, and spend lazy Sunday mornings with. He's definitely worth sharing your favorite blanket.","id":"bb-alex","species":"Human","personality":"Sweet","trope":"Hurt/comfort","devotion":"Gentle affection","attraction":"Boy-next-door looks","date":"Cozy night in","flag":0,"fantasy":"Safe haven"},{"series":"BB","name":"Luc","title":"The Underestimated Guardian","blurb":"You've got an eye for the guy who deserves a little more attention. Luc might have two older brothers, but there's plenty to love about this hardworking alpha. And who doesn't love a man who's willing to put in a little extra effort?","id":"bb-luc","species":"Shifter","personality":"Protective","trope":"Fated mates","devotion":"Fierce loyalty","attraction":"Strength","date":"Moonlit bayou ride","flag":0,"fantasy":"Defy the world for me"},{"series":"BB","name":"Joaquin","title":"The Heartthrob Best Friend","blurb":"Apparently, your ideal man is someone you can laugh with, confide in, and secretly daydream about kissing. Throw in a handsome face and a medical degree, and who could blame you? What's up, doc?","id":"bb-joaquin","species":"Other","personality":"Sweet","trope":"Friends to lovers","devotion":"Gentle affection","attraction":"Handsome smile","date":"Night in the city","flag":0,"fantasy":"Best friend"},{"series":"BB","name":"Damien","title":"The Bayou Rebel","blurb":"So much for bringing home the nice, sensible guy. You'd rather be wrapped around a handsome Cajun on the back of his motorcycle, going wherever the road takes you. Just remember to hold on tight. As if you needed an excuse.","id":"bb-damien","species":"Shifter","personality":"Rebellious","trope":"Opposites attract","devotion":"Fierce loyalty","attraction":"Cajun accent","date":"Adventure","flag":1,"fantasy":"Guarded man"},{"series":"BB","name":"Gabriel","title":"The Complicated Artist","blurb":"You've got a weakness for creative souls and a little romantic intrigue. Gabriel comes with artistic talent, a handsome face, and enough family drama to make your Thanksgiving dinners look positively delightful.","id":"bb-gabriel","species":"Other","personality":"Mysterious","trope":"Forbidden romance","devotion":"Quiet devotion","attraction":"Artistic talent","date":"Art gallery","flag":1,"fantasy":"Guarded man"},{"series":"BB","name":"Marcel","title":"The Loyal Confidant","blurb":"You want someone who's always in your corner, remembers the little things, and makes you feel like you've got a partner in everything. Marcel might just be the best thing you never knew you were looking for.","id":"bb-marcel","species":"Other","personality":"Protective","trope":"Friends to lovers","devotion":"Quiet devotion","attraction":"Sexy accent","date":"Night in the city","flag":1,"fantasy":"Best friend"},{"series":"BB","name":"Gideon","title":"The Haughty Billionaire","blurb":"You've got champagne taste, and apparently, a little arrogance doesn't spoil the flavor. Gideon can afford to spoil you rotten. Getting him to admit you're right about something, however, might be a luxury even he can't afford.","id":"bb-gideon","species":"Other","personality":"Commanding","trope":"Opposites attract","devotion":"Quiet devotion","attraction":"Polished appearance","date":"Elegant evening","flag":2,"fantasy":"Luxury romance"},{"series":"BB","name":"Victor","title":"The Man Your Mother Warned You About","blurb":"This is the man your mother warned you about. The man your friends would stage an intervention over. And out of all the perfectly lovely men you could have chosen, this is the asshole you picked. Bless your heart.","id":"bb-victor","species":"Other","personality":"Commanding","trope":"Enemies to lovers","devotion":"Possessive attention","attraction":"Strength","date":"Elegant evening","flag":4,"fantasy":"Villain"},{"series":"ARC","name":"Dante","title":"The Walking Fire Hazard","blurb":"You wanted a little heat in your love life, and apparently, you took that quite literally. Dante's got enough passion to keep you warm all year round. Who needs a fireplace when your boyfriend is one?","id":"arc-dante","species":"Mage","personality":"Rebellious","trope":"Opposites attract","devotion":"Fierce loyalty","attraction":"Magic","date":"Adventure","flag":1,"fantasy":"Defy the world for me"},{"series":"ARC","name":"Lucas","title":"The Untouchable Tease","blurb":"You enjoy a little witty banter, a little sarcasm, and a man who doesn't make things too easy. Lucas is untouchable in more ways than one, but that hasn't stopped you from wanting to get your hands on him. Talk about sexual tension.","id":"arc-lucas","species":"Mage","personality":"Witty","trope":"Hurt/comfort","devotion":"Playful flirting","attraction":"Magic","date":"Game night","flag":1,"fantasy":"Guarded man"},{"series":"ARC","name":"Kaelen","title":"The Steady Heartthrob","blurb":"You'd rather have someone who brings peace into your life than someone who turns it upside down. Kaelen is the kind of man whose arms you'd happily disappear into after a long day. And with those healing abilities, he's practically boyfriend therapy.","id":"arc-kaelen","species":"Mage","personality":"Protective","trope":"Hurt/comfort","devotion":"Gentle affection","attraction":"Magic","date":"Rooftop date","flag":0,"fantasy":"Safe haven"},{"series":"ARC","name":"Aiden","title":"The Spellbound Sweetheart","blurb":"You've got a soft spot for sweet boys, gentle affection, and probably a few too many houseplants. Aiden is the perfect guy to grow something beautiful with. Just imagine how adorable your little garden dates would be!","id":"arc-aiden","species":"Mage","personality":"Sweet","trope":"Opposites attract","devotion":"Gentle affection","attraction":"Magic","date":"Adventure","flag":0,"fantasy":"Safe haven"},{"series":"ARC","name":"Tristan","title":"The Cocky Charmer","blurb":"You like a man with swagger, and Tristan has plenty to spare. Everything seems to come naturally to him, including making people swoon. Try playing hard to get. It'll probably be good for his ego to experience something new.","id":"arc-tristan","species":"Mage","personality":"Witty","trope":"Opposites attract","devotion":"Playful flirting","attraction":"Magic","date":"Nightclub","flag":1,"fantasy":"Charming flirt"},{"series":"ARC","name":"Ezra","title":"The Magical Menace","blurb":"Some people want a boyfriend who behaves himself. You apparently want one who'll encourage your worst ideas and help you come up with better ones. Ezra's an asshole, but at least he'll be an entertaining asshole.","id":"arc-ezra","species":"Mage","personality":"Rebellious","trope":"Opposites attract","devotion":"Playful flirting","attraction":"Magic","date":"Game night","flag":2,"fantasy":"Guarded man"},{"series":"ARC","name":"Orion","title":"The Stoic Seducer","blurb":"There's something about a man who's always in control that makes you want to see him lose it. Orion puts duty above practically everything, but wouldn't you love to be the reason he finally takes a day off?","id":"arc-orion","species":"Mage","personality":"Brooding","trope":"Forbidden romance","devotion":"Quiet devotion","attraction":"Magic","date":"Rooftop date","flag":1,"fantasy":"Guarded man"},{"series":"ARC","name":"Sebastian","title":"The Arcane Heartbreaker","blurb":"You appreciate the finer things in life, and Sebastian is certainly easy on the eyes. Unfortunately, he's the sort of man who could break your heart simply by existing. Really, nobody needs to be that handsome.","id":"arc-sebastian","species":"Mage","personality":"Sophisticated","trope":"Opposites attract","devotion":"Quiet devotion","attraction":"Magic","date":"Elegant evening","flag":1,"fantasy":"Guarded man"},{"series":"ARC","name":"Nathan","title":"The Flirtatious Troublemaker","blurb":"You want someone who keeps you laughing, keeps you guessing, and keeps you blushing. With Nathan around, even an innocent conversation could turn into a flirting competition. May the biggest flirt win.","id":"arc-nathan","species":"Other","personality":"Witty","trope":"Hurt/comfort","devotion":"Playful flirting","attraction":"Charming smile","date":"Nightclub","flag":1,"fantasy":"Charming flirt"},{"series":"ARC","name":"Wes","title":"The Reluctant Romantic","blurb":"You've got a weakness for the guy who isn't quite ready to admit he's a romantic. You'd happily trade a dozen grand gestures for one genuine moment with Wes. Especially if you catch him being sweet when he thinks nobody's looking.","id":"arc-wes","species":"Other","personality":"Brooding","trope":"Hurt/comfort","devotion":"Quiet devotion","attraction":"Understated looks","date":"Rooftop date","flag":0,"fantasy":"Guarded man"},{"series":"ARC","name":"Rylan","title":"The Dangerous Antihero","blurb":"You like your book boyfriends with a shadowy side and a talent for bad decisions. Rylan’s the kind of trouble who never stays neatly on the right side of anything. He’ll get under your skin, test your patience, and somehow still leave you wanting to see what he does next.","id":"arc-rylan","species":"Mage","personality":"Rebellious, mysterious","trope":"Enemies to lovers","devotion":"Soft only for me","attraction":"Shadow magic","date":"Adventure","flag":3,"fantasy":"Dangerous antihero"},{"series":"ARC","name":"Magnus","title":"The Daring Rogue","blurb":"You like a man who can turn an ordinary evening into an adventure and probably get you into trouble along the way. Magnus isn't exactly an open book, but discovering what he's hiding is half the fun. Just don't expect your life to be boring with him around.","id":"arc-magnus","species":"Other","personality":"Adventurous, mysterious","trope":"Opposites attract","devotion":"Fierce loyalty","attraction":"Strength","date":"Adventure","flag":2,"fantasy":"Dangerous antihero"},{"series":"ARC","name":"Adrian","title":"The Commanding Dreamer","blurb":"You don’t mind giving up control, as long as the person taking it knows exactly how to take care of you. Adrian doesn’t need to raise his voice to take control, and beneath that intimidating composure is the kind of quiet care that only shows up when it matters. He won’t make a show of it—but he might be the safest place to land when the world gets loud.","id":"arc-adrian","species":"Mage","personality":"Commanding, composed","trope":"Opposites attract","devotion":"Quiet care","attraction":"Deep voice, magic","date":"Intimate evening","flag":1,"fantasy":"Giving up control"},{"series":"ARC","name":"Donovan","title":"The Endearing Genius","blurb":"You have a soft spot for the one who notices what you need before you ask. Donovan would rather do something thoughtful than make a speech about it—and somehow, those quiet little gestures say everything.","id":"arc-donovan","species":"Mage","personality":"Intellectual, sweet","trope":"Friends to lovers","devotion":"Acts of service","attraction":"Glasses, intelligence","date":"Bookish afternoon","flag":0,"fantasy":"Safe haven"},{"series":"OBAB","name":"Zane","title":"Heaven’s Problem Child","blurb":"You've got a soft spot for the guy who can't seem to stay out of trouble, even with Heaven itself looking over his shoulder. Dating Zane might involve a little rule-breaking, but surely an angel can get you out of trouble. Right?","id":"obab-zane","species":"Angel","personality":"Rebellious","trope":"Opposites attract","devotion":"Playful flirting","attraction":"Wings","date":"Night in the city","flag":1,"fantasy":"Guarded man"},{"series":"OBAB","name":"Remiel","title":"The Halo Hottie","blurb":"Who says behaving yourself can't have its rewards? You've got a weakness for a handsome, sophisticated angel who makes being good look awfully tempting. Although your thoughts about him might be anything but holy.","id":"obab-remiel","species":"Angel","personality":"Sophisticated","trope":"Forbidden romance","devotion":"Quiet devotion","attraction":"Wings","date":"Elegant evening","flag":0,"fantasy":"Forbidden love"},{"series":"OBAB","name":"Khamael","title":"The Divine Disaster","blurb":"Of all the angels in Heaven, you managed to pick one who should probably come with a disclaimer. Those beautiful wings must have been terribly distracting. We're going to assume you didn't read the fine print.","id":"obab-khamael","species":"Angel","personality":"Rebellious","trope":"Enemies to lovers","devotion":"Soft only for me","attraction":"Wings","date":"Nightclub","flag":4,"fantasy":"Villain"},{"series":"OBAB","name":"Ryse","title":"The Forbidden Guardian","blurb":"There's something irresistible about a man who's supposed to keep his distance but can't help wanting to be closer. With Ryse, you get a fiercely protective angel and a little forbidden romance. Who knew temptation could look so heavenly?","id":"obab-ryse","species":"Angel","personality":"Protective","trope":"Forbidden romance","devotion":"Fierce loyalty","attraction":"Wings","date":"Rooftop date","flag":1,"fantasy":"Defy the world for me"},{"series":"OBAB","name":"Mace","title":"The Devoted Protector","blurb":"You want a man who makes you feel safe, loved, and preferably a little smaller when he wraps his arms around you. Mace is perfect for that. Go ahead and borrow his shirt. It's practically a nightgown anyway.","id":"obab-mace","species":"Angel","personality":"Protective","trope":"Forbidden romance","devotion":"Fierce loyalty","attraction":"Strength","date":"Night in the city","flag":0,"fantasy":"Defy the world for me"},{"series":"OBAB","name":"Xirxes","title":"The Grumpy Dreamboat","blurb":"You'd happily spend an entire afternoon trying to make this handsome grump smile. And when he finally does, you'll be thinking about it for the next three weeks. Bonus points if you can convince him to snuggle.","id":"obab-xirxes","species":"Angel","personality":"Brooding","trope":"Opposites attract","devotion":"Quiet devotion","attraction":"Wings","date":"Game night","flag":1,"fantasy":"Guarded man"},{"series":"OBAB","name":"Gadriel","title":"The Distinguished Gentleman","blurb":"You appreciate a man with polished manners, but you’re even more interested in what happens when the courtesy gives way to quiet control. You want to be courted with care—and then discover you don’t have to be the one holding the reins.","id":"obab-gadriel","species":"Angel","personality":"Sophisticated, commanding","trope":"Opposites attract","devotion":"Quiet care","attraction":"Older gentleman","date":"Elegant evening","flag":1,"fantasy":"Giving up control"},{"series":"OBAB","name":"Alatos","title":"The Beautiful Nightmare","blurb":"You know that mysterious, beautiful man you're probably better off admiring from a distance? Well, apparently, distance isn't your thing. Sweet dreams might be a little ambitious with this one.","id":"obab-alatos","species":"Angel","personality":"Mysterious","trope":"Enemies to lovers","devotion":"Soft only for me","attraction":"Older gentleman","date":"Elegant evening","flag":3,"fantasy":"Villain"},{"series":"OBAB","name":"Michael","title":"The Viking Hottie","blurb":"You've got a weakness for big, powerful men who look like they belong on the cover of a Viking romance. Throw in a pair of angel wings, and suddenly Valhalla has some serious competition.","id":"obab-michael","species":"Angel","personality":"Commanding","trope":"Opposites attract","devotion":"Fierce loyalty","attraction":"Strength","date":"Adventure","flag":1,"fantasy":"Powerful protector"},{"series":"OBAB","name":"Azrael","title":"The Chaotic Temptation","blurb":"You like being the one who dares to get closer, even knowing one wrong step could cost you. You want the smile that feels like an invitation—and the rush of realizing the danger isn’t hidden behind it. It’s right there, and you’re still tempted to stay.","id":"obab-azrael","species":"Angel","personality":"Rebellious, deceptive","trope":"Enemies to lovers","devotion":"Soft only for me","attraction":"Wings","date":"Nightclub","flag":4,"fantasy":"Villain"},{"series":"OBAB","name":"Malik","title":"The Diplomatic Heartthrob","blurb":"You appreciate a man who knows how to use his words. Malik could probably charm his way through an international crisis, so imagine what he could do over a candlelit dinner. Good luck concentrating on your food.","id":"obab-malik","species":"Angel","personality":"Sophisticated","trope":"Opposites attract","devotion":"Quiet devotion","attraction":"Wings","date":"Bookish afternoon","flag":1,"fantasy":"Sophisticated romance"},{"series":"OBAB","name":"Azazel","title":"The Protective Bad Boy","blurb":"You want the bad boy who makes everyone else nervous but makes you feel perfectly safe. Azazel might just be your ideal combination of danger and devotion. Who says you can't have the best of both worlds?","id":"obab-azazel","species":"Demon","personality":"Protective","trope":"Opposites attract","devotion":"Fierce loyalty","attraction":"Strength","date":"Adventure","flag":2,"fantasy":"Defy the world for me"},{"series":"OBAB","name":"Ezekiel","title":"The Rugged Gentleman","blurb":"You want a man who makes you feel safe without ever making you feel small. Apparently, broad shoulders, a little maturity, and a soft spot reserved just for you are your weaknesses. And beneath all that steady warmth, there’s enough danger to make getting closer feel like a risk.","id":"obab-ezekiel","species":"Angel","personality":"Protective, mature","trope":"Hurt/comfort","devotion":"Gentle affection","attraction":"Broad shoulders, maturity","date":"Quiet evening together","flag":1,"fantasy":"Safe haven"},{"series":"OBAB","name":"Sam","title":"The Lovable Rogue","blurb":"You want a boyfriend who feels like your best friend, your partner in mischief, and your favorite person to kiss. Sam's the kind of guy who could turn a perfectly ordinary afternoon into a wonderful memory.","id":"obab-sam","species":"Angel","personality":"Witty","trope":"Friends to lovers","devotion":"Playful flirting","attraction":"Charming smile","date":"Game night","flag":1,"fantasy":"Best friend"},{"series":"OBAB","name":"Nathaniel","title":"The Brooding Heartbreaker","blurb":"Apparently, a handsome face, a few scars, and a permanent scowl are all it takes to make your heart flutter. Nathaniel looks like he'd rather be left alone, which you've somehow interpreted as an invitation to flirt. Good luck with that, sweetheart.","id":"obab-nathaniel","species":"Angel","personality":"Brooding","trope":"Hurt/comfort","devotion":"Quiet devotion","attraction":"Scars","date":"Rooftop date","flag":2,"fantasy":"Guarded man"},{"series":"OBAB","name":"Belial","title":"The Handsome Librarian","blurb":"A handsome man surrounded by books? Well, aren't you living every bookworm's fantasy! Belial is the perfect excuse to spend a little more time in the library. Just try to remember what you originally came there to read.","id":"obab-belial","species":"Angel","personality":"Sweet, intellectual","trope":"Friends to lovers","devotion":"Gentle affection","attraction":"Intelligence","date":"Bookish afternoon","flag":0,"fantasy":"Best friend"},{"series":"OBAB","name":"Sinohne (Sin)","title":"The Sinful Prince","blurb":"You wanted your very own Prince Charming, but nobody said he had to come from a fairy tale. Yours happens to have horns, goes by Sin, and looks like he could ruin you in all the right ways. Disney definitely wouldn’t approve, but you’re a little too old for bedtime stories anyway. You want to feel his attention land on you—bold enough to make you blush, dangerous enough to make you curious, and personal enough to make you feel chosen.","id":"obab-sin","species":"Demon","personality":"Witty, charming","trope":"Forbidden romance","devotion":"Passionate attention","attraction":"Horns","date":"Elegant evening","flag":2,"fantasy":"Dating royalty"},{"series":"OBAB","name":"Culzhar (Cyrus)","title":"Hell’s Favorite Red Flag","blurb":"You didn't just ignore the red flags. You went straight to Hell to find them. Cyrus is everything your friends would beg you to reconsider, and somehow, you're already wondering what your wedding would look like.","id":"obab-cyrus","species":"Demon","personality":"Commanding","trope":"Enemies to lovers","devotion":"Possessive attention","attraction":"Horns","date":"Nightclub","flag":4,"fantasy":"Villain"},{"series":"OBAB","name":"Leviathan","title":"The Wicked Seducer","blurb":"You've got a weakness for a man as beautiful and dangerous as a serpent. Leviathan could kill you and kiss you in the same breath, but with that wit, charm, and passion, you'd probably still laugh at his jokes. Apparently, you find trouble irresistible.","id":"obab-leviathan","species":"Demon","personality":"Witty, seductive","trope":"Enemies to lovers","devotion":"Passionate attention","attraction":"Dangerous beauty","date":"Elegant evening","flag":4,"fantasy":"Villain"},{"series":"OBAB","name":"Lucifer","title":"The Devil You’d Date Anyway","blurb":"You like your men mysterious, powerful, and a little beyond your reach. Out of all the perfectly lovely men you could have chosen, you've set your sights on the Dark King himself. Apparently, a little mystery wasn't enough for you.","id":"obab-lucifer","species":"Demon","personality":"Mysterious, commanding","trope":"Forbidden romance","devotion":"Exclusive attention","attraction":"Powerful presence","date":"Elegant evening","flag":4,"fantasy":"Dating royalty, villain"},{"series":"OBAB","name":"Beelzebaal","title":"The Insatiable Charmer","blurb":"You have expensive tastes, and apparently, so does your book boyfriend. You want to be spoiled by a man who considers most people beneath him but might make an exception for you. Just remember, you've caught the attention of a devil. Let's hope you're prepared to be his favorite indulgence.","id":"obab-beelzebaal","species":"Demon","personality":"Haughty, sophisticated","trope":"Opposites attract","devotion":"Indulgent attention","attraction":"Horns","date":"Luxurious evening","flag":3,"fantasy":"Luxury romance, villain"},{"series":"OBAB","name":"Victor","title":"The Lovable Sweetheart","blurb":"Who would have thought you'd find such a sweetheart in Hell? Victor is the kind of guy you'd happily spend the evening laughing, cuddling, and playing games with. Turns out you don't need a halo to be an absolute angel.","id":"obab-victor","species":"Demon","personality":"Sweet","trope":"Friends to lovers","devotion":"Playful flirting","attraction":"Adorable smile","date":"Game night","flag":0,"fantasy":"Best friend"},{"series":"OBAB","name":"Raizer","title":"The Cocky Devil","blurb":"You like a man who's entirely too confident for his own good. Raizer already thinks he's God's gift, which is particularly amusing considering he's a demon. Try not to compliment him too much. His ego is doing perfectly fine without your help.","id":"obab-raizer","species":"Demon","personality":"Cocky, witty","trope":"Enemies to lovers","devotion":"Playful flirting","attraction":"Strength","date":"Nightclub","flag":4,"fantasy":"Dangerous antihero"}];
+const questions=[["What kind of supernatural man catches your eye?", [["angel", "Angels"], ["demon", "Demons"], ["mage", "Mages"], ["shifter", "Shifters"]]], ["What personality makes you weak in the knees?", [["witty", "Witty"], ["sweet", "Sweet"], ["protective", "Protective"], ["commanding", "Commanding"], ["brooding", "Brooding"], ["rebellious", "Rebellious"], ["sophisticated", "Sophisticated"], ["mysterious", "Mysterious"]]], ["What is your favorite romance dynamic?", [["friends", "Friends to lovers"], ["forbidden", "Forbidden romance"], ["enemies", "Enemies to lovers"], ["hurt", "Hurt/comfort"], ["fated", "Fated mates"], ["opposites", "Opposites attract"]]], ["What kind of devotion do you crave?", [["gentle", "Gentle affection"], ["fierce", "Fierce loyalty"], ["playful", "Playful flirting"], ["quiet", "Quiet devotion"], ["exclusive", "Soft only for me"]]], ["What is your ultimate weakness?", [["wings", "Wings"], ["horns", "Horns and tails"], ["strength", "Muscles and strength"], ["scars", "Scars"], ["tattoos", "Tattoos"], ["older", "Older gentlemen"], ["accent", "Sexy accents"], ["magic", "Magical powers"], ["fangs", "Fangs and claws"]]], ["What is your ideal date?", [["bayou", "Moonlit bayou ride"], ["rooftop", "Rooftop date"], ["city", "Night in the city"], ["games", "Game night"], ["elegant", "Dangerously elegant night out"], ["intellectual", "Bookish afternoon"], ["adventure", "An adventure together"], ["nightclub", "Dancing at a nightclub"]]], ["How much of a red flag can you handle in fiction?", [["0", "Keep it sweet"], ["1", "A little chaos"], ["2", "Morally gray is fine"], ["3", "I saw the warning label and walked in anyway"], ["4", "In fiction? Kidnap me, tie me up, make it dramatic—and if he’s wearing a mask, even better"]]], ["What is your ultimate book-boyfriend fantasy?", [["royalty", "Dating royalty"], ["guarded", "Winning over a guarded man"], ["safe", "Finding my safe haven"], ["villain", "Falling for a villain"], ["friends", "Falling for my best friend"], ["devotion", "Someone who would defy the world for me"]]]];
+const series={BB:"The Beaumont Brothers",ARC:"Arcane Response Coven",OBAB:"Of Beasts & Buzzards"};
+const weights=[5,4,3,4,2,2,2,4];
+const normalize=s=>s.trim().toLowerCase();
+// Each exact preference earns 1; a related but not identical preference earns 0.5.
+// These aliases are matchmaking suggestions, not new character canon.
+const aliases=[
+ {angel:["angel"],demon:["demon"],mage:["mage"],shifter:["shifter"]},
+ {witty:["witty"],sweet:["sweet"],protective:["protective"],commanding:["commanding"],brooding:["brooding"],rebellious:["rebellious"],sophisticated:["sophisticated"],mysterious:["mysterious"]},
+ {friends:["friends to lovers"],forbidden:["forbidden romance"],enemies:["enemies to lovers"],hurt:["hurt/comfort"],fated:["fated mates"],opposites:["opposites attract"]},
+ {gentle:["gentle affection"],fierce:["fierce loyalty"],playful:["playful flirting"],quiet:["quiet devotion","quiet care"],exclusive:["soft only for me"]},
+ {wings:["wings"],horns:["horns"],strength:["strength","broad shoulders"],scars:["scars"],tattoos:["tattoos"],older:["older gentleman","maturity"],accent:["cajun accent","sexy accent"],magic:["magic","shadow magic"],fangs:[]},
+ {bayou:["moonlit bayou ride"],rooftop:["rooftop date"],city:["night in the city"],games:["game night"],elegant:["elegant evening","luxurious evening"],intellectual:["bookish afternoon"],adventure:["adventure"],nightclub:["nightclub"]},
+ {},
+ {royalty:["dating royalty"],guarded:["guarded man"],safe:["safe haven"],villain:["villain"],friends:["best friend"],devotion:["defy the world for me"]}
+];
+const related=[
+ {},
+ {witty:["charming","cocky","seductive","intellectual"],sweet:["intellectual"],commanding:["composed","cocky","haughty"],rebellious:["adventurous"],sophisticated:["mature","haughty","composed","intellectual"],mysterious:["deceptive","composed"]},
+ {},
+ {gentle:["quiet care","acts of service"],fierce:["possessive attention"],playful:["passionate attention"],quiet:["acts of service"],exclusive:["exclusive attention","possessive attention","passionate attention","indulgent attention"]},
+ {strength:["powerful presence"]},
+ {games:["cozy night in","quiet evening together"],elegant:["intimate evening"],intellectual:["art gallery"],city:["art gallery"]},
+ {},
+ {royalty:["luxury romance","sophisticated romance"],guarded:["giving up control","forbidden love"],safe:["giving up control","powerful protector"],villain:["dangerous antihero"],friends:["charming flirt"],devotion:["forbidden love","powerful protector"]}
+];
+const fields=["species","personality","trope","devotion","attraction","date","flag","fantasy"];
+function affinity(r,i,v){
+ if(v==="surprise")return 0;
+ if(i===6)return r.flag===Number(v)?1:0;
+ if(i===4&&v==="fangs"&&r.species==="Shifter")return 1;
+ const tags=String(r[fields[i]]).split(",").map(normalize);
+ if(tags.some(t=>(aliases[i][v]||[]).includes(t)))return 1;
+ if(tags.some(t=>(related[i][v]||[]).includes(t)))return .5;
+ return 0;
 }
-</script>
+function points(r,a){return a.reduce((s,v,i)=>s+weights[i]*affinity(r,i,v),0)}
+function eligible(a){return roster.filter(r=>a[6]==="surprise"||r.flag<=Number(a[6]))}
+function finalists(a){
+ const pool=eligible(a);
+ if(!pool.length)throw Error("No eligible match");
+ let max=-Infinity,tied=[];
+ for(const r of pool){const s=points(r,a);if(s>max){max=s;tied=[r]}else if(s===max)tied.push(r)}
+ return tied;
+}
+function match(a,rng=Math.random){const tied=finalists(a);return tied[Math.floor(rng()*tied.length)]}
+const app=document.getElementById("app");
+let answers=[],step=0;
+function node(tag,txt,parent=app,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;parent.append(e);return e}
+function button(txt,fn,parent=app,cls){const b=node("button",txt,parent,cls);b.type="button";b.addEventListener("click",fn);return b}
+function anchor(txt,url,parent=app,cls){const a=node("a",txt,parent,cls);a.href=url;return a}
+function focusHeading(){requestAnimationFrame(()=>app.querySelector("h2")?.focus({preventScroll:true}))}
+function advance(){window.scrollTo({top:0,behavior:"instant"});focusHeading()}
+function intro(){
+ app.replaceChildren();
+ const panel=node("section","",app,"intro panel");
+ node("p","Eight questions. 46 possible book boyfriends.",panel,"eyebrow");
+ const h=node("h2","Who will steal your heart?",panel);h.tabIndex=-1;
+ node("p","Sweethearts, troublemakers, angels, demons, and everything in between. Find your fictional match from the worlds of R.J. Benson.",panel);
+ const tags=node("div","",panel,"series-list");
+ for(const s of Object.values(series))node("span",s,tags);
+ button("Find my match",()=>{answers=[];step=0;render();advance()},panel,"primary start");
+ node("p","Just for fun. No personal information needed.",panel,"note");
+}
+function render(){
+ app.replaceChildren();
+ const panel=node("section","",app,"panel quiz");
+ const status=node("div","",panel,"status");
+ node("span","Question "+(step+1)+" of "+questions.length,status);
+ node("span",Math.round((step+1)/questions.length*100)+"%",status);
+ const progress=node("progress","",panel);progress.max=questions.length;progress.value=step+1;progress.setAttribute("aria-label","Quiz progress");
+ const h=node("h2",questions[step][0],panel);h.tabIndex=-1;
+ const opts=node("div","",panel,"options");opts.setAttribute("role","group");opts.setAttribute("aria-label",questions[step][0]);
+ const nav=node("div","",panel,"nav");
+ const back=button("← Back",()=>{if(step===0)intro();else{step--;render()}advance()},nav,"secondary");
+ const next=button(step===questions.length-1?"Reveal my match":"Next →",()=>{if(answers[step]===undefined)return;if(step===questions.length-1)result();else{step++;render()}advance()},nav,"primary");
+ next.disabled=answers[step]===undefined;
+ for(const [v,label] of [...questions[step][1],["surprise","Surprise me!"]]){
+  const b=button(label,()=>{answers[step]=v;for(const item of opts.querySelectorAll("button"))item.setAttribute("aria-pressed",String(item.dataset.value===v));next.disabled=false},opts,v==="surprise"?"surprise":"");
+  b.dataset.value=v;b.setAttribute("aria-pressed",String(answers[step]===v));
+ }
+ // Options must precede navigation in keyboard and visual reading order.
+ panel.append(nav);
+}
+async function copyResult(txt){
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);return true}}catch{}
+ const input=document.createElement("textarea");input.value=txt;input.style.position="fixed";input.style.opacity="0";document.body.append(input);input.select();let ok=false;try{ok=document.execCommand("copy")}catch{}input.remove();return ok;
+}
+function result(){
+ const r=match(answers);app.replaceChildren();
+ const panel=node("section","",app,"panel result");
+ node("p","Your book boyfriend is…",panel,"eyebrow");
+ const h=node("h2",r.name,panel,"result-name");h.tabIndex=-1;
+ node("p",r.title,panel,"result-title");
+ node("p",series[r.series],panel,"series-pill");
+ node("p",r.blurb,panel,"blurb");
+ const actions=node("div","",panel,"result-actions");
+ const shareText="My R.J. Benson book boyfriend is "+r.name+" — "+r.title+" ("+series[r.series]+")! Who's yours? https://rjbensonauthor.github.io/reader-playground/boyfriend.html";
+ const copy=button("Copy my result",async()=>{const ok=await copyResult(shareText);feedback.textContent=ok?"Copied! Paste it into your post or comment.":"Couldn't copy automatically. Select the text below.";fallback.hidden=ok},actions,"primary");
+ const feedback=node("p","",panel,"note");feedback.setAttribute("role","status");
+ const fallback=node("textarea","",panel,"share-fallback");fallback.value=shareText;fallback.readOnly=true;fallback.hidden=true;fallback.setAttribute("aria-label","Shareable result");
+ anchor("Explore the books","https://therealrjbenson.com",actions,"button secondary");
+ button("Play again",()=>{answers=[];step=0;intro();advance()},actions,"secondary");
+ node("p","Fictional matching for entertainment only.",panel,"note");
+}
+intro();
 
+</script>
 </body>
 </html>
