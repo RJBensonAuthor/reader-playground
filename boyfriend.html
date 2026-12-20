@@ -1,6 +1,34 @@
 <!doctype html>
 <html lang="en">
 <head>
+ <script>
+function enableAnalytics() {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){dataLayer.push(arguments);};
+  gtag('js', new Date());
+  gtag('config', 'G-LVYC3H81C6', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=G-LVYC3H81C6';
+  document.head.appendChild(script);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const consent = localStorage.getItem('analyticsConsent');
+  if (consent === 'yes') {
+    enableAnalytics();
+  } else if (consent === null) {
+    const accepted = confirm(
+      'Allow analytics to help improve the Reader Playground? You can play either way.'
+    );
+    localStorage.setItem('analyticsConsent', accepted ? 'yes' : 'no');
+    if (accepted) enableAnalytics();
+  }
+});
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#12101d">
@@ -76,12 +104,14 @@ const seriesUrls={
 };
 // Analytics integration is disabled until a private, privacy-conscious collector is configured.
 // Do not place private dashboard credentials, API keys, or tokens in this public HTML.
-const ANALYTICS_ENDPOINT="";
-function analytics(event,properties={}){
- if(!ANALYTICS_ENDPOINT)return;
- try{
-  fetch(ANALYTICS_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,body:JSON.stringify({quiz:"book-boyfriend",event,...properties})}).catch(()=>{});
- }catch{}
+function analytics(event, properties = {}) {
+  if (event === "page_view") return;
+  if (typeof gtag === "function") {
+    gtag("event", event, {
+      quiz: "book-boyfriend",
+      ...properties
+    });
+  }
 }
 const weights=[5,4,3,4,2,2,2,4];
 const normalize=s=>s.trim().toLowerCase();
@@ -194,5 +224,16 @@ analytics("page_view");
 intro();
 
 </script>
+ <div style="text-align:center;padding:16px;">
+  <button type="button" onclick="
+    window['ga-disable-G-LVYC3H81C6'] = true;
+    localStorage.removeItem('analyticsConsent');
+    location.reload();
+  " style="background:none;border:0;color:#aaa;
+    font-size:12px;text-decoration:underline;
+    cursor:pointer;">
+    Analytics Preferences
+  </button>
+</div>
 </body>
 </html>
